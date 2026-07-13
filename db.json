@@ -1,0 +1,21 @@
+{
+    "users": [
+        {
+            "id": "1",
+            "username": "admin",
+            "password": "123123",
+            "email": "admin@g.c",
+            "isMaster": true
+        }
+    ],
+    "employees": [
+        {
+            "id": 1,
+            "name": "hải",
+            "phoneNumber": "0329577177",
+            "address": "hcm",
+            "gender": "female",
+            "isActive": true
+        }
+    ]
+}
