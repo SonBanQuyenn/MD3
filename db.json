@@ -3,9 +3,16 @@
         {
             "id": "1",
             "username": "admin",
-            "password": "123123",
+            "password": "$2b$10$oUjv6FvP0nkeLNqL2wpxwe26vULc8htVExR8SheRq8Azjzg23dj5K",
             "email": "admin@g.c",
             "isMaster": true
+        },
+        {
+            "id": "2",
+            "username": "u1",
+            "password": "$2b$10$oUjv6FvP0nkeLNqL2wpxwe26vULc8htVExR8SheRq8Azjzg23dj5K",
+            "email": "u1@g.c",
+            "isMaster": false
         }
     ],
     "employees": [

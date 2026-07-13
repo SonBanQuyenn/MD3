@@ -1,7 +1,44 @@
 import { useState } from 'react'
+import { useForm } from 'react-hook-form'
 import './auth.scss'
+import { Apis } from '../../apis';
+import { createFakeJwt } from '../../utils/jwt.util';
+
+// Định nghĩa kiểu dữ liệu cho Form
+interface LoginFormInputs {
+  username: string;
+  password: string;
+  remember: boolean;
+}
+
 export default function Auth() {
   const [showPassword, setShowPassword] = useState(false);
+
+  // Khởi tạo React Hook Form
+  const { 
+    register, 
+    handleSubmit, 
+    formState: { errors } 
+  } = useForm<LoginFormInputs>({
+    defaultValues: {
+      username: '',
+      password: '',
+      remember: false
+    }
+  });
+
+  // Hàm xử lý khi submit thành công (nhận data đã typed sạch sẽ)
+  const loginHandle = async (data: LoginFormInputs) => {
+    console.log("Dữ liệu đăng nhập nhận từ Form:", data);
+    let user = await Apis.user.login(data);
+    if(user) {
+      /* Login thành công */
+      /* Tạo key */
+      let token = await createFakeJwt(user.id, "phuocntb")
+      localStorage.setItem("access_token", token)
+      window.location.href = "/dashboard"
+    }
+  };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 font-sans antialiased px-4">
@@ -18,12 +55,12 @@ export default function Auth() {
         </div>
 
         {/* Form Đăng Nhập */}
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
+        <form onSubmit={handleSubmit(loginHandle)} className="space-y-5">
 
-          {/* Username hoặc Email */}
+          {/* Username */}
           <div>
             <label className="block text-gray-600 font-medium text-sm mb-2">
-              Username hoặc Email
+              Username
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
@@ -35,9 +72,17 @@ export default function Auth() {
               <input
                 type="text"
                 placeholder="example@domain.com"
-                className="w-full h-11 pl-10 pr-4 rounded border border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition-all placeholder-gray-400 text-gray-800 text-sm"
+                {...register("username", { required: "Vui lòng nhập tài khoản hoặc email" })}
+                className={`w-full h-11 pl-10 pr-4 rounded border outline-none transition-all placeholder-gray-400 text-gray-800 text-sm ${
+                  errors.username 
+                    ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500" 
+                    : "border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500"
+                }`}
               />
             </div>
+            {errors.username && (
+              <p className="text-red-500 text-xs mt-1.5 ml-1">{errors.username.message}</p>
+            )}
           </div>
 
           {/* Mật khẩu */}
@@ -55,7 +100,12 @@ export default function Auth() {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
-                className="w-full h-11 pl-10 pr-10 rounded border border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500 outline-none transition-all placeholder-gray-400 text-gray-800 text-sm"
+                {...register("password", { required: "Vui lòng nhập mật khẩu" })}
+                className={`w-full h-11 pl-10 pr-10 rounded border outline-none transition-all placeholder-gray-400 text-gray-800 text-sm ${
+                  errors.password 
+                    ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500" 
+                    : "border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500"
+                }`}
               />
               {/* Nút Ẩn/Hiện Mật khẩu */}
               <button
@@ -70,6 +120,9 @@ export default function Auth() {
                 )}
               </button>
             </div>
+            {errors.password && (
+              <p className="text-red-500 text-xs mt-1.5 ml-1">{errors.password.message}</p>
+            )}
           </div>
 
           {/* Remember me & Quên mật khẩu */}
@@ -77,6 +130,7 @@ export default function Auth() {
             <label className="flex items-center cursor-pointer select-none">
               <input
                 type="checkbox"
+                {...register("remember")}
                 className="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500 accent-red-600"
               />
               <span className="ml-2 text-sm text-gray-600">Ghi nhớ đăng nhập</span>
@@ -106,6 +160,7 @@ export default function Auth() {
 
         {/* Nút Đăng Nhập Google */}
         <button
+          type="button"
           className="w-full h-11 rounded border border-gray-300 text-gray-700 font-medium flex items-center justify-center gap-2.5 bg-white shadow-sm hover:bg-gray-50 hover:border-gray-400 transition-all text-sm outline-none"
         >
           {/* Google Icon SVG */}

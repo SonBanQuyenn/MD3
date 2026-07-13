@@ -1,0 +1,51 @@
+import { message } from "antd";
+import axios from "axios";
+import { NetworkUtil } from "../../utils/network.util";
+import bcrypt from "bcryptjs";
+import type { User } from "../../interfaces/user.interface";
+
+export interface UserLogin {
+    username: string;
+    password: string;
+}
+
+export const UserApi = {
+    login: async (data: UserLogin) => {
+        /* Call json server check tài khoản */
+        try {
+            let dr = await axios.get("http://localhost:3000/users?username=" + data.username)
+
+            if(dr.data.length == 0) {
+                throw("username_not_found")
+            }
+
+            const user: User = dr.data[0];
+
+            if(!bcrypt.compareSync(data.password, user.password)) {
+                throw("password_incorrect")
+            }
+
+            return user;
+
+        } catch (err) {
+            if(err == "username_not_found") {
+                message.error("Không tìm thấy tài khoản")
+                return null
+            }
+            if(err == "password_incorrect") {
+                message.error("Mật khẩu không chính xác!")
+                return null
+            }
+
+            if (err == "AxiosError: Network Error") {
+                let isNetLive = await NetworkUtil.checkInternetLive()
+                if (!isNetLive) {
+                    message.error("Lỗi rớt mạng")
+                }else {
+                    message.error("không thể kết nối tới máy chủ")
+                }
+                return null
+            }
+        }
+    }
+}
