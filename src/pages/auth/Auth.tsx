@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import './auth.scss'
 import { Apis } from '../../apis';
 import { createFakeJwt } from '../../utils/jwt.util';
+import { Spin } from 'antd';
 
 // Định nghĩa kiểu dữ liệu cho Form
 interface LoginFormInputs {
@@ -13,12 +14,13 @@ interface LoginFormInputs {
 
 export default function Auth() {
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false)
 
   // Khởi tạo React Hook Form
-  const { 
-    register, 
-    handleSubmit, 
-    formState: { errors } 
+  const {
+    register,
+    handleSubmit,
+    formState: { errors }
   } = useForm<LoginFormInputs>({
     defaultValues: {
       username: '',
@@ -29,14 +31,22 @@ export default function Auth() {
 
   // Hàm xử lý khi submit thành công (nhận data đã typed sạch sẽ)
   const loginHandle = async (data: LoginFormInputs) => {
-    console.log("Dữ liệu đăng nhập nhận từ Form:", data);
+    if (loading) return
+    setLoading(true)
     let user = await Apis.user.login(data);
-    if(user) {
+
+    if (user) {
       /* Login thành công */
       /* Tạo key */
       let token = await createFakeJwt(user.id, "phuocntb")
       localStorage.setItem("access_token", token)
-      window.location.href = "/dashboard"
+
+      setTimeout(() => {
+        setLoading(false)
+        window.location.href = "/dashboard"
+      }, 2000)
+    } else {
+      setLoading(false)
     }
   };
 
@@ -73,11 +83,10 @@ export default function Auth() {
                 type="text"
                 placeholder="example@domain.com"
                 {...register("username", { required: "Vui lòng nhập tài khoản hoặc email" })}
-                className={`w-full h-11 pl-10 pr-4 rounded border outline-none transition-all placeholder-gray-400 text-gray-800 text-sm ${
-                  errors.username 
-                    ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500" 
-                    : "border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500"
-                }`}
+                className={`w-full h-11 pl-10 pr-4 rounded border outline-none transition-all placeholder-gray-400 text-gray-800 text-sm ${errors.username
+                  ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500"
+                  : "border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500"
+                  }`}
               />
             </div>
             {errors.username && (
@@ -101,11 +110,10 @@ export default function Auth() {
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 {...register("password", { required: "Vui lòng nhập mật khẩu" })}
-                className={`w-full h-11 pl-10 pr-10 rounded border outline-none transition-all placeholder-gray-400 text-gray-800 text-sm ${
-                  errors.password 
-                    ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500" 
-                    : "border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500"
-                }`}
+                className={`w-full h-11 pl-10 pr-10 rounded border outline-none transition-all placeholder-gray-400 text-gray-800 text-sm ${errors.password
+                  ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500"
+                  : "border-gray-300 focus:border-red-500 focus:ring-1 focus:ring-red-500"
+                  }`}
               />
               {/* Nút Ẩn/Hiện Mật khẩu */}
               <button
@@ -144,9 +152,11 @@ export default function Auth() {
           <div className="pt-2">
             <button
               type="submit"
-              className="w-full h-11 bg-red-600 hover:bg-red-700 text-white font-medium tracking-wide rounded shadow-sm hover:shadow transition-all uppercase text-sm outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+              disabled={loading}
+              className="w-full h-11 bg-red-600 hover:bg-red-700 disabled:bg-red-400 text-white font-medium tracking-wide rounded shadow-sm hover:shadow transition-all uppercase text-sm outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 flex items-center justify-center gap-2"
             >
-              Đăng nhập
+              {loading && <Spin size="small" />}
+              <span>Đăng nhập</span>
             </button>
           </div>
         </form>

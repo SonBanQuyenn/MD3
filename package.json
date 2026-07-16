@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "sv": "json-server db.json",
+    "sv": "npx json-server db.json",
     "lint": "eslint .",
     "preview": "vite preview"
   },
