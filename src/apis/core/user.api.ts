@@ -10,6 +10,12 @@ export interface UserLogin {
     password: string;
 }
 
+export interface NewUser {
+    username: string;
+    password: string;
+    email: string;
+}
+
 export const UserApi = {
     login: async (data: UserLogin) => {
         /* Call json server check tài khoản */
@@ -58,12 +64,23 @@ export const UserApi = {
             return null
         }
     },
-    findList: async (page: string, per_page: string = "2") => {
+    findList: async (page: string, per_page: string = "3") => {
         try {
             let findListRes = await axios.get(`http://localhost:3000/users?_page=${page}&_per_page=${per_page}`)
             return findListRes.data
         }catch(err) {
             return []
+        }
+    },
+    create: async (data: NewUser) => {
+        try {
+            let createRes = await axios.post("http://localhost:3000/users", {
+                ...data,
+                isMaster: false
+            }) 
+            return createRes.data
+        }catch(err) {
+            return null
         }
     }
 }

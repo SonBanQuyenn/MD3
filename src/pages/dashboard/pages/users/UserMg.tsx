@@ -6,6 +6,7 @@ import { Table, Tag } from 'antd'
 import type { User } from '../../../../interfaces/user.interface'
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table'
 import { current } from '@reduxjs/toolkit'
+import { hashSync } from 'bcryptjs'
 
 export default function UserMg() {
   const location = useLocation();
@@ -14,12 +15,13 @@ export default function UserMg() {
   const [userList, setUserList] = useState<User[]>([])
   const [pagination, setPagination] = useState<TablePaginationConfig>({
     current: 1,
-    pageSize: 2,
+    pageSize: 3,
     total: 0,
     showSizeChanger: true,
     pageSizeOptions: ['5', '10', '20', '50'],
-    showTotal: (total) => `Tổng số: ${total} người dùng`,
+    showTotal: (total) => `Tổng số: ${total} người dùng`
   });
+  const [lastPage, setLastPage] = useState(0)
 
   useEffect(() => {
     let { page, search } = UrlUtil.parseQuery(location.search)
@@ -27,13 +29,13 @@ export default function UserMg() {
 
     Apis.user.findList(page)
       .then((res) => {
-        console.log('res', res)
         setPagination({
           ...pagination,
           total: res.items,
           current: +page,
         })
         setUserList(res.data)
+        setLastPage(res.last)
       })
   }, [location.search])
 
@@ -82,8 +84,6 @@ export default function UserMg() {
   ) => {
     setLoading(true);
 
-    console.log("newPagination", newPagination)
-
     // Giả lập hiệu ứng loading khi đổi trang
     setTimeout(() => {
       setPagination(newPagination);
@@ -96,6 +96,30 @@ export default function UserMg() {
   };
   return (
     <div className="w-full h-full flex flex-col">
+      <button onClick={() => {
+
+        let password = prompt("nhập pass");
+        let email = prompt("nhập email")
+        let username = prompt("nhập username")
+
+        if (password && email && username) {
+          Apis.user.create({
+            email: email,
+            password: hashSync(password, 10),
+            username: username
+          }).then(res => {
+            if (pagination.total) {
+              let targetPage = pagination.total % 3 != 0 ? lastPage : lastPage + 1;
+              const newParams = new URLSearchParams(searchParams);
+              newParams.set('page', `${targetPage}`);
+              setSearchParams(newParams);
+            }
+          })
+        }
+
+
+
+      }}>Create New</button>
       {/* Thẻ div cha này phải có kích thước xác định, ví dụ h-[600px] hoặc h-screen hoặc h-full */}
       <Table<User>
         columns={columns}
