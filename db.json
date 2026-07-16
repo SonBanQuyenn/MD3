@@ -13,6 +13,20 @@
             "password": "$2b$10$oUjv6FvP0nkeLNqL2wpxwe26vULc8htVExR8SheRq8Azjzg23dj5K",
             "email": "u1@g.c",
             "isMaster": false
+        },
+        {
+            "id": "3",
+            "username": "u2",
+            "password": "$2b$10$oUjv6FvP0nkeLNqL2wpxwe26vULc8htVExR8SheRq8Azjzg23dj5K",
+            "email": "u1@g.c",
+            "isMaster": false
+        },
+        {
+            "id": "4",
+            "username": "u3",
+            "password": "$2b$10$oUjv6FvP0nkeLNqL2wpxwe26vULc8htVExR8SheRq8Azjzg23dj5K",
+            "email": "u1@g.c",
+            "isMaster": false
         }
     ],
     "employees": [

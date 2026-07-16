@@ -57,5 +57,13 @@ export const UserApi = {
         } catch (err) {
             return null
         }
+    },
+    findList: async (page: string, per_page: string = "2") => {
+        try {
+            let findListRes = await axios.get(`http://localhost:3000/users?_page=${page}&_per_page=${per_page}`)
+            return findListRes.data
+        }catch(err) {
+            return []
+        }
     }
 }
