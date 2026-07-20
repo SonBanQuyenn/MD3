@@ -5,6 +5,29 @@ import bcrypt from "bcryptjs";
 import type { User } from "../../interfaces/user.interface";
 import { parseFakeJwt } from "../../utils/jwt.util";
 
+const SECRET = "phuocntb";
+
+const requireMaster = async (): Promise<boolean> => {
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+        message.error('Vui lòng đăng nhập lại');
+        return false;
+    }
+
+    try {
+        const payload = await parseFakeJwt<{ isMaster: boolean }>(token, SECRET);
+        if (!payload.isMaster) {
+            message.error('Bạn không có quyền thực hiện hành động này!');
+            return false;
+        }
+        return true;
+    } catch (error) {
+        console.error('requireMaster error:', error);
+        message.error('Token không hợp lệ');
+        return false;
+    }
+};
+
 export interface UserLogin {
     username: string;
     password: string;
@@ -16,9 +39,15 @@ export interface NewUser {
     email: string;
 }
 
+export interface UpdateUser {
+    username?: string;
+    password?: string;
+    email?: string;
+    isMaster?: boolean;
+}
+
 export const UserApi = {
     login: async (data: UserLogin) => {
-        /* Call json server check tài khoản */
         try {
             let dr = await axios.get("http://localhost:3000/users?username=" + data.username)
 
@@ -53,34 +82,98 @@ export const UserApi = {
                 }
                 return null
             }
+
+            console.error('Login error:', err);
+            message.error("Đã có lỗi xảy ra");
+            return null;
         }
     },
+
     profile: async (token: string): Promise<User | null | undefined> => {
         try {
-            let userId = await parseFakeJwt(token, "phuocntb")
-            let getUserApiRes = await axios.get("http://localhost:3000/users/" + userId)
+            const payload = await parseFakeJwt<{ id: string }>(token, "phuocntb");
+            const userId = payload.id;
+
+            console.log('Fetching user with ID:', userId);
+
+            let getUserApiRes = await axios.get(`http://localhost:3000/users/${userId}`)
             return getUserApiRes.data
         } catch (err) {
+            console.error('Get profile error:', err);
             return null
         }
     },
-    findList: async (page: string, per_page: string = "3") => {
+
+    findList: async (page: string, search?: string, per_page: string = "3") => {
         try {
-            let findListRes = await axios.get(`http://localhost:3000/users?_page=${page}&_per_page=${per_page}`)
-            return findListRes.data
-        }catch(err) {
-            return []
+            let url = `http://localhost:3000/users?_page=${page}&_per_page=${per_page}`
+            if (search) {
+                url += `&q=${encodeURIComponent(search)}`
+            }
+            const findListRes = await axios.get(url)
+            const payload = findListRes.data
+            const items = typeof payload.items === 'number' ? payload.items : payload.data?.length ?? 0
+            const last = typeof payload.last === 'number' ? payload.last : Math.max(1, Math.ceil(items / Number(per_page)))
+            return {
+                data: Array.isArray(payload.data) ? payload.data : [],
+                items,
+                last,
+            }
+        } catch (err) {
+            console.error('Find users error:', err);
+            return {
+                data: [],
+                items: 0,
+                last: 1,
+            }
         }
     },
+
     create: async (data: NewUser) => {
+        if (!await requireMaster()) return null;
+
         try {
             let createRes = await axios.post("http://localhost:3000/users", {
                 ...data,
                 isMaster: false
-            }) 
+            })
             return createRes.data
-        }catch(err) {
+        } catch (err) {
+            console.error('Create user error:', err);
+            message.error("Không thể tạo người dùng");
             return null
+        }
+    },
+
+    update: async (id: string | number, data: UpdateUser) => {
+        if (!await requireMaster()) return null;
+
+        try {
+            const payload: UpdateUser = {}
+            if (data.username !== undefined) payload.username = data.username
+            if (data.email !== undefined) payload.email = data.email
+            if (data.isMaster !== undefined) payload.isMaster = data.isMaster
+            if (data.password) payload.password = data.password
+
+            let updateRes = await axios.patch(`http://localhost:3000/users/${id}`, payload)
+            return updateRes.data
+        } catch (err) {
+            console.error('Update user error:', err);
+            message.error("Không thể cập nhật người dùng")
+            return null
+        }
+    },
+
+    delete: async (id: string | number) => {
+        if (!await requireMaster()) return false;
+
+        try {
+            await axios.delete(`http://localhost:3000/users/${id}`)
+            return true
+        } catch (err) {
+            console.error('Delete user error:', err);
+            message.error("Không thể xóa người dùng")
+            return false
         }
     }
 }

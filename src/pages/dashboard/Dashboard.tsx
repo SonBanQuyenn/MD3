@@ -5,6 +5,7 @@ import type { StoreType } from '../../stores'
 import {
   UserOutlined,
   TeamOutlined,
+  HomeOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   BellOutlined,
@@ -22,18 +23,34 @@ export default function Dashboard() {
 
   const menuItems = [
     {
+      name: 'Trang chủ',
+      icon: HomeOutlined,
+      description: 'Tổng quan hệ thống',
+      id: "dashboard",
+      to: "/dashboard"
+    },
+    {
       name: 'Quản lý User',
       icon: UserOutlined,
       description: 'Quản lý tài khoản khách hàng và phân quyền',
-      id: "user-mg"
+      id: "user-mg",
+      to: "user-mg"
     },
     {
       name: 'Quản lý Employee',
       icon: TeamOutlined, // Sử dụng icon Team đại diện cho nhóm nhân viên
       description: 'Điều hành danh sách và phòng ban nhân sự',
-      id: "employee-mg"
+      id: "employee-mg",
+      to: "employee-mg"
     }
   ];
+
+  // Tiêu đề trang theo tab đang active, dùng để hiển thị đúng cho từng route con (kể cả trang chủ dashboard)
+  const pageTitles: Record<string, string> = {
+    'dashboard': 'Tổng quan hệ thống',
+    'user-mg': 'Quản lý User',
+    'employee-mg': 'Quản lý Employee',
+  };
   const userStore = useSelector((s: StoreType) => s.userStore);
 
   useEffect(() => {
@@ -76,7 +93,7 @@ export default function Dashboard() {
                 </div>
                 {isSidebarOpen && (
                   <span className="font-bold text-xl tracking-wide text-gray-800 whitespace-nowrap">
-                  Dashboard <span className="text-blue-600">Admin</span>
+                    Dashboard <span className="text-blue-600">Admin</span>
                   </span>
                 )}
               </div>
@@ -105,11 +122,11 @@ export default function Dashboard() {
                   <button
                     key={item.id}
                     onClick={() => {
-                      navigate(item.id)
+                      navigate(item.to)
                     }}
                     className={`w-full flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-200 group relative ${isActive
-                        ? 'bg-blue-50 text-blue-600 font-semibold'
-                        : 'hover:bg-gray-50 text-gray-500 hover:text-gray-800'
+                      ? 'bg-blue-50 text-blue-600 font-semibold'
+                      : 'hover:bg-gray-50 text-gray-500 hover:text-gray-800'
                       }`}
                   >
                     {/* Active Indicator Line */}
@@ -201,13 +218,13 @@ export default function Dashboard() {
             <div className="mb-8">
               <div className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">Hệ thống quản lý</div>
               <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
-                {activeTab === 'users' ? 'Quản lý User' : 'Quản lý Employee'}
+                {pageTitles[activeTab] || 'Tổng quan hệ thống'}
               </h1>
             </div>
 
             {/* Nội dung mẫu cho vùng hiển thị chức năng */}
             <div className="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm p-8 min-h-[500px] flex flex-col items-center justify-center text-center">
-                <Outlet/>
+              <Outlet />
             </div>
           </main>
         </div>

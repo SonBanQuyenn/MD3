@@ -29,116 +29,39 @@
       "isMaster": false
     },
     {
-      "email": "abc@g.c",
-      "password": "$2b$10$pQHL9GUdR/gjbb.EtHt0ge8ZviNJB4w4/a2TI.7j/a4xlah1x7cCu",
+      "username": "sonbanquyenn",
+      "email": "sonnt.namchau@gmail.com",
+      "password": "$2b$10$aKWBo8tRN.S2eOn4Kxy2suvmmmtbsQTiqDVd8n9roXkOajiWGZDkq",
+      "isMaster": false,
+      "id": "hF8srfJAf0Y"
+    },
+    {
+      "username": "aaa",
+      "email": "321@gmail.com",
+      "password": "$2b$10$7JA5f3VKB41gaHq0/nocr.HAHG1c3u2V5h7Pr1b.kMBDZyQUJDjeK",
+      "isMaster": false,
+      "id": "VK_ZMOcAjuY"
+    },
+    {
       "username": "abc",
+      "email": "abc@gmail.com",
+      "password": "$2b$10$1/KC5uKrZmMt6FVhbZvjM.fg8EyQj4FuYhqGRBVT64MjggD7nvQxq",
       "isMaster": false,
-      "id": "9WqcjMMj74o"
+      "id": "foAHNkZqbYs"
     },
     {
-      "email": "a",
-      "password": "$2b$10$R/oaU6JOgQT9T6lo4yTSvOBIj0Avkwd8NvwsLa.YezgXfR4v8OIPi",
-      "username": "a",
+      "username": "cdf",
+      "email": "cdf@gmail.com",
+      "password": "$2b$10$GErjDnNHkv8wZ8BthIZs4eShyPikyoIB4mg94maHnRdwcuFuq1NDe",
       "isMaster": false,
-      "id": "7VLwvw9SEVw"
-    },
-    {
-      "email": "a",
-      "password": "$2b$10$UFQrI546KZ0DZWwucwR7IuTBei8XoiPCUC2VSvKnr82WlrBOBHn26",
-      "username": "a",
-      "isMaster": false,
-      "id": "lrLMdncxyCw"
-    },
-    {
-      "email": "d",
-      "password": "$2b$10$Fu1XjDZ11hrrw6.T77EB0ugL3ofRdeMT2vRvyNLiKRZf//8HhIu6q",
-      "username": "1",
-      "isMaster": false,
-      "id": "_1X0ZicRpSs"
-    },
-    {
-      "email": "a",
-      "password": "$2b$10$9pjcKsqLOtjONp3F29pZx.2wFO3tyCDR5haAOx/Mqeak2GhZqGsqG",
-      "username": "1",
-      "isMaster": false,
-      "id": "0PA8KVJSIbA"
-    },
-    {
-      "email": "a",
-      "password": "$2b$10$2wIEwU/qVi5IgeSjljCOcurb01ffCt.zukRUYcCMrOgbXZOefqxBi",
-      "username": "s",
-      "isMaster": false,
-      "id": "WPfEmgGiRfQ"
-    },
-    {
-      "email": "a",
-      "password": "$2b$10$E0O60yHDvZGtNECkTxvlpeHLBAodeBcaF1F5.zNkwQ9jg2Vghq4rO",
-      "username": "s",
-      "isMaster": false,
-      "id": "m49PS8lqbUs"
-    },
-    {
-      "email": "a",
-      "password": "$2b$10$sUdDZjevQ1POcWDtDLxeeOBpKTQCOLG6LXQC6IJr5560OeeIyTZRW",
-      "username": "1",
-      "isMaster": false,
-      "id": "IWM976DHKpI"
-    },
-    {
-      "email": "1",
-      "password": "$2b$10$/YcVdmavf1Nd7Je/fjGrK.0WF1WgTZvrn8p.nh9jBG9OrOY2j9wOW",
-      "username": "2",
-      "isMaster": false,
-      "id": "-IAi_4Q_tjs"
-    },
-    {
-      "email": "1",
-      "password": "$2b$10$kA4I8cA72S28Xi/93EgZReRmgNlM.XX3vHzHQhGP6uPdXQu.yjldK",
-      "username": "1",
-      "isMaster": false,
-      "id": "FxSJLKQ1U6I"
-    },
-    {
-      "email": "ads",
-      "password": "$2b$10$RwxW6uec/BKpC.luvhbgZekB3MKxapTBxDldtyB7DKD6axfP3N9.u",
-      "username": "12",
-      "isMaster": false,
-      "id": "gPOifOz5q0A"
-    },
-    {
-      "email": "asd",
-      "password": "$2b$10$sHHFXo0CMGcVdGCgyJC3ROBNyEIrIsLoQchxJ/LCD0TFP0z7mrbQS",
-      "username": "123",
-      "isMaster": false,
-      "id": "ztL7vZ4QPw4"
-    },
-    {
-      "email": "sdf",
-      "password": "$2b$10$pOOpEHxzpg5Kms7HzqukSu96HKOPuMvTwZZuBkK0UU/RMv1PJxlgC",
-      "username": "sfd",
-      "isMaster": false,
-      "id": "nYtlmLe8BPw"
-    },
-    {
-      "email": "123",
-      "password": "$2b$10$t5XghSxFUAr5TjiTLWy7iOsKP58iN7PiOsndOZcOvbr.wee9IxGsO",
-      "username": "asd",
-      "isMaster": false,
-      "id": "yRhCCueG4mo"
-    },
-    {
-      "email": "12",
-      "password": "$2b$10$.Edj1BOxKZWEW5PJ6RmGmegpwQl7coXG772Y25fKwre6iFh1tNIyC",
-      "username": "asd",
-      "isMaster": false,
-      "id": "pdJqzzJd-Qk"
+      "id": "aPa1MdDB0no"
     }
   ],
   "employees": [
     {
       "id": "1",
       "name": "hải",
-      "phoneNumber": "0329577177",
+      "phoneNumber": "0321456789",
       "address": "hcm",
       "gender": "female",
       "isActive": true

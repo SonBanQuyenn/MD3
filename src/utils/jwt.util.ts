@@ -75,6 +75,10 @@ export async function parseFakeJwt<T>(
     throw new Error("Invalid token");
   }
 
-  return JSON.parse(base64UrlDecode(payload));
+  const decoded = JSON.parse(base64UrlDecode(payload));
+
+  console.log('Decoded JWT:', decoded);
+
+  return decoded as T;
 }
 

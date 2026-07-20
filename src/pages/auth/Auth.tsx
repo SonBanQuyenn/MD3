@@ -36,9 +36,13 @@ export default function Auth() {
     let user = await Apis.user.login(data);
 
     if (user) {
-      /* Login thành công */
-      /* Tạo key */
-      let token = await createFakeJwt(user.id, "phuocntb")
+      const tokenPayload = {
+        id: String(user.id),
+        username: user.username,
+        isMaster: user.isMaster 
+      };
+
+      let token = await createFakeJwt(tokenPayload, "phuocntb")
       localStorage.setItem("access_token", token)
 
       setTimeout(() => {
